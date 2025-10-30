@@ -1,1 +1,0 @@
--v --force --timestamp=none --sign - --entitlements /Users/sebas/Documents/MAUI/sgudinoExamen/sgudinoExamen/obj/Debug/net9.0-ios/iossimulator-arm64/Entitlements.xcent /Users/sebas/Documents/MAUI/sgudinoExamen/sgudinoExamen/bin/Debug/net9.0-ios/iossimulator-arm64/sgudinoExamen.app
