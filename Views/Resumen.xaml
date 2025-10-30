@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sgudinoExamen.Views.Resumen"
+             Title="RESUMEN">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#1E3A8A</Color>
+            <Color x:Key="Secondary">#6B7280</Color>
+            <Color x:Key="LightGray">#F3F4F6</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+              RowSpacing="15"
+              Padding="20">
+
+            <!-- Usuario Conectado -->
+            <Label Grid.Row="0"
+                   x:Name="UsuarioResumenLabel"
+                   Text="Usuario Conectado: estudiante2025"
+                   Style="{StaticResource UserLabel}"/>
+
+            <!-- Título -->
+            <Label Grid.Row="1"
+                   Text="RESUMEN"
+                   Style="{StaticResource TitleLabel}"/>
+
+            <!-- Información del registro -->
+            <Grid Grid.Row="2"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="15"
+                  RowSpacing="10">
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Nombre:" FontAttributes="Bold"/>
+                <Label Grid.Row="0" Grid.Column="1" x:Name="NombreLabel" Text=""/>
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Apellido:" FontAttributes="Bold"/>
+                <Label Grid.Row="1" Grid.Column="1" x:Name="ApellidoLabel" Text=""/>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="VA:" FontAttributes="Bold"/>
+                <Label Grid.Row="2" Grid.Column="1" x:Name="VALabel" Text=""/>
+
+                <Label Grid.Row="3" Grid.Column="0" Text="Fecha:" FontAttributes="Bold"/>
+                <Label Grid.Row="3" Grid.Column="1" x:Name="FechaLabel" Text=""/>
+
+                <Label Grid.Row="4" Grid.Column="0" Text="Ciudad:" FontAttributes="Bold"/>
+                <Label Grid.Row="4" Grid.Column="1" x:Name="CiudadLabel" Text=""/>
+
+                <Label Grid.Row="5" Grid.Column="0" Text="Monto Inicial:" FontAttributes="Bold"/>
+                <Label Grid.Row="5" Grid.Column="1" x:Name="MontoInicialLabel" Text=""/>
+
+                <Label Grid.Row="6" Grid.Column="0" Text="Cuota mensual:" FontAttributes="Bold"/>
+                <Label Grid.Row="6" Grid.Column="1" x:Name="CuotaMensualLabel" Text=""/>
+
+                <Label Grid.Row="7" Grid.Column="0" Text="Pago Total:" FontAttributes="Bold"/>
+                <Label Grid.Row="7" Grid.Column="1" x:Name="PagoTotalLabel" Text=""/>
+            </Grid>
+
+            <!-- Botón Cerrar sesión -->
+            <Button Grid.Row="3"
+                    Text="Cerrar sesión"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnCerrarSesionClicked"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>

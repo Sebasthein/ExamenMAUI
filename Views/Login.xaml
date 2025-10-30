@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sgudinoExamen.Views.Login"
+             Title="Login">
+    <Grid Padding="25" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,*">
+        <Image Source="Image/wkWxkbvt_400x400.jpg" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" HorizontalOptions="Center" WidthRequest="100" HeightRequest="100" />
+
+        <Label Text="Usuario" Grid.Row="1" Grid.Column="0" />
+        <Entry x:Name="UsernameEntry" Placeholder="Ingrese usuario" Grid.Row="1" Grid.Column="1" />
+
+        <Label Text="Contraseña" Grid.Row="2" Grid.Column="0" />
+        <Entry x:Name="PasswordEntry" Placeholder="Ingrese contraseña" IsPassword="True" Grid.Row="2" Grid.Column="1" />
+
+        <Button Text="Iniciar Sesión" Clicked="OnLoginClicked" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" />
+        <Button Text="Acerca de" Clicked="OnAboutClicked" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" />
+    </Grid>
+</ContentPage>

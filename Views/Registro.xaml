@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="sgudinoExamen.Views.Registro"
+             Title="REGISTRO">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#1E3A8A</Color>
+            <Color x:Key="Secondary">#6B7280</Color>
+            <Color x:Key="LightGray">#F3F4F6</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+              RowSpacing="25"
+              Padding="20">
+
+            <Label Grid.Row="0"
+                   x:Name="UsuarioLabel"
+                   Text="Usuario Conectado: estudiante2025"
+                   Style="{StaticResource UserLabel}"/>
+
+            <!-- Título -->
+            <Label Grid.Row="1"
+                   Text="REGISTRO"
+                   Style="{StaticResource TitleLabel}"/>
+
+            <Grid Grid.Row="2"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnDefinitions="*,*,*"
+                  ColumnSpacing="10"
+                  RowSpacing="15">
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Nombre" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Grid.Row="0" Grid.Column="1" Text="Apellido" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Grid.Row="0" Grid.Column="2" Text="Voltiamperio VA" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+                <Entry Grid.Row="1" Grid.Column="0" Placeholder="Ingrese nombre" x:Name="NombreEntry"/>
+                <Entry Grid.Row="1" Grid.Column="1" Placeholder="Ingrese apellido" x:Name="ApellidoEntry"/>
+                <Picker Grid.Row="1" Grid.Column="2" x:Name="VAPicker" Title="Seleccionar VA">
+                    <Picker.Items>
+                        <x:String>500</x:String>
+                        <x:String>750</x:String>
+                        <x:String>1000</x:String>
+                    </Picker.Items>
+                </Picker>
+            </Grid>
+
+            <Grid Grid.Row="3"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="15"
+                  RowSpacing="10">
+
+                <Label Grid.Row="0" Grid.Column="0" Text="Fecha" FontAttributes="Bold"/>
+                <DatePicker Grid.Row="0" Grid.Column="1" x:Name="FechaPicker" Format="dd/MM/yyyy"/>
+
+                <Label Grid.Row="1" Grid.Column="0" Text="Ciudad" FontAttributes="Bold"/>
+                <Picker Grid.Row="1" Grid.Column="1" x:Name="CiudadPicker" Title="Seleccionar ciudad">
+                    <Picker.Items>
+                        <x:String>Quito</x:String>
+                        <x:String>Guayaquil</x:String>
+                        <x:String>Cuenca</x:String>
+                        <x:String>Ambato</x:String>
+                        <x:String>Loja</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Label Grid.Row="2" Grid.Column="0" Text="Monto Inicial" FontAttributes="Bold"/>
+                <Entry Grid.Row="2" Grid.Column="1" Text="45"
+                       IsReadOnly="True"
+                       HorizontalTextAlignment="Center"
+                       BackgroundColor="White"
+                       x:Name="MontoInicialEntry"/>
+
+                <Button Grid.Row="3" Grid.Column="0"
+                        Text="Calcular Pago mensual"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnCalcularPagoClicked"/>
+
+                <Entry Grid.Row="3" Grid.Column="1" x:Name="ResultadoEntry" IsReadOnly="True" BackgroundColor="LightGray" Placeholder="Resultado"/>
+            </Grid>
+
+
+            <BoxView Grid.Row="4"
+                     HeightRequest="1"
+                     BackgroundColor="Gray"
+                     Opacity="0.3"/>
+
+            <Button Grid.Row="5"
+                    Text="Ver resumen"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnVerResumenClicked"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>
